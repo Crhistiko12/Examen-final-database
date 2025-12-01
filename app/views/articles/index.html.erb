@@ -1,0 +1,55 @@
+<% content_for :title, "Artículos - Blog App" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Artículos del Blog</h1>
+  <% if user_signed_in? && can?(:create, Article) %>
+    <%= link_to "Nuevo Artículo", new_article_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<% if @articles.any? %>
+  <div class="row">
+    <% @articles.each do |article| %>
+      <div class="col-md-6 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to article.title, article_path(article) %></h5>
+            <p class="card-text text-muted">
+              <small>
+                Por: <strong><%= article.user.email %></strong> 
+                <span class="badge bg-info"><%= article.user.role.upcase %></span>
+                <br>
+                <%= article.created_at.strftime("%d/%m/%Y %H:%M") %>
+              </small>
+            </p>
+            <p class="card-text"><%= truncate(article.content, length: 150) %></p>
+            
+            <div class="d-flex gap-2">
+              <%= link_to "Ver más", article_path(article), class: "btn btn-sm btn-outline-primary" %>
+              
+              <% if can?(:update, article) %>
+                <%= link_to "Editar", edit_article_path(article), class: "btn btn-sm btn-outline-warning" %>
+              <% end %>
+              
+              <% if can?(:destroy, article) %>
+                <%= button_to "Eliminar", article_path(article), method: :delete, 
+                              data: { turbo_confirm: "¿Estás seguro?" },
+                              class: "btn btn-sm btn-outline-danger" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="alert alert-info">
+    <h4>No hay artículos todavía</h4>
+    <p>Sé el primero en crear un artículo en nuestro blog.</p>
+    <% if user_signed_in? %>
+      <%= link_to "Crear primer artículo", new_article_path, class: "btn btn-primary" %>
+    <% else %>
+      <%= link_to "Iniciar sesión para crear artículos", new_user_session_path, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+<% end %>

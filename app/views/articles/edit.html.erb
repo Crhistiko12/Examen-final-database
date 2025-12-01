@@ -1,0 +1,22 @@
+<% content_for :title, "Editar: #{@article.title}" %>
+
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><%= link_to "Inicio", root_path %></li>
+        <li class="breadcrumb-item"><%= link_to @article.title, article_path(@article) %></li>
+        <li class="breadcrumb-item active">Editar</li>
+      </ol>
+    </nav>
+
+    <div class="card">
+      <div class="card-header bg-warning">
+        <h2 class="mb-0">Editar Artículo</h2>
+      </div>
+      <div class="card-body">
+        <%= render "form", article: @article %>
+      </div>
+    </div>
+  </div>
+</div>

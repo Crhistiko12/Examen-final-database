@@ -1,0 +1,22 @@
+# config/database.yml
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: 8732328
+  host: localhost
+  port: 5432
+
+development:
+  <<: *default
+  database: blog_app_development
+
+test:
+  <<: *default
+  database: blog_app_test
+
+# Para producción (puedes dejarlo así por ahora)
+production:
+  <<: *default
+  database: blog_app_production

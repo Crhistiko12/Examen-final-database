@@ -1,0 +1,29 @@
+<%= form_with(model: article, local: true, class: "needs-validation") do |form| %>
+  <% if article.errors.any? %>
+    <div class="alert alert-danger">
+      <h4 class="alert-heading"><%= pluralize(article.errors.count, "error") %> impidieron guardar este artículo:</h4>
+      <ul class="mb-0">
+        <% article.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, "Título", class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", placeholder: "Ingresa un título para tu artículo", required: true %>
+    <div class="form-text">Mínimo 5 caracteres, máximo 200.</div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :content, "Contenido", class: "form-label" %>
+    <%= form.text_area :content, rows: 10, class: "form-control", placeholder: "Escribe el contenido de tu artículo aquí...", required: true %>
+    <div class="form-text">Mínimo 10 caracteres.</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to "Cancelar", articles_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

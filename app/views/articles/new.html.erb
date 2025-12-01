@@ -1,0 +1,21 @@
+<% content_for :title, "Nuevo Artículo" %>
+
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><%= link_to "Inicio", root_path %></li>
+        <li class="breadcrumb-item active">Nuevo Artículo</li>
+      </ol>
+    </nav>
+
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h2 class="mb-0">Crear Nuevo Artículo</h2>
+      </div>
+      <div class="card-body">
+        <%= render "form", article: @article %>
+      </div>
+    </div>
+  </div>
+</div>

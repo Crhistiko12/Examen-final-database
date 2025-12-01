@@ -1,0 +1,53 @@
+<% content_for :title, @article.title %>
+
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><%= link_to "Inicio", root_path %></li>
+        <li class="breadcrumb-item active"><%= @article.title %></li>
+      </ol>
+    </nav>
+
+    <article class="card">
+      <div class="card-body">
+        <h1 class="card-title mb-3"><%= @article.title %></h1>
+        
+        <div class="text-muted mb-4">
+          <small>
+            <strong>Autor:</strong> <%= @article.user.email %>
+            <span class="badge bg-info"><%= @article.user.role.upcase %></span>
+            <br>
+            <strong>Publicado:</strong> <%= @article.created_at.strftime("%d de %B de %Y a las %H:%M") %>
+            <% if @article.updated_at != @article.created_at %>
+              <br>
+              <strong>Última actualización:</strong> <%= @article.updated_at.strftime("%d de %B de %Y a las %H:%M") %>
+            <% end %>
+          </small>
+        </div>
+
+        <hr>
+
+        <div class="article-content" style="white-space: pre-wrap; line-height: 1.8;">
+          <%= @article.content %>
+        </div>
+
+        <hr class="mt-4">
+
+        <div class="d-flex gap-2">
+          <%= link_to "← Volver a artículos", articles_path, class: "btn btn-secondary" %>
+          
+          <% if can?(:update, @article) %>
+            <%= link_to "Editar", edit_article_path(@article), class: "btn btn-warning" %>
+          <% end %>
+          
+          <% if can?(:destroy, @article) %>
+            <%= button_to "Eliminar", article_path(@article), method: :delete,
+                          data: { turbo_confirm: "¿Estás seguro de que quieres eliminar este artículo?" },
+                          class: "btn btn-danger" %>
+          <% end %>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
